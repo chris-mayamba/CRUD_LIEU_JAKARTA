@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+    <h:head>
+        <title>Selamat datang</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous"
+            />
+        <link 
+            href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" 
+            rel="stylesheet" />
+
+    </h:head>
+    <h:body class="bg-body-tertiary">
+        <div class="container">
+            <div class="py-5 text-center">
+            </div>
+            <div class="row g-5">
+                <div class="col-md-7 col-lg-8">
+                    <h4 class="mb-3">Ajouter Lieu</h4>
+                    <h:form class="needs-validation">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <h:outputLabel for="nom" value="Nom du lieu" class="form-label" />
+                                <h:inputText
+                                    type="text"
+                                    class="form-control"
+                                    id="nom"
+                                    value="#{lieuBean.nom}"
+                                    required="true"
+                                    />
+                            </div>
+                            <div class="col-12">
+                                <label for="description" class="form-label">Description</label>
+                                <h:inputTextarea
+                                    class="form-control"
+                                    id="description"
+                                    required="true"
+                                    value="#{lieuBean.description}"
+                                    />
+                            </div>
+                            <div class="col-12">
+                                <label for="latitude" class="form-label">Latitude</label>
+                                <h:inputText
+                                    type="text"
+                                    class="form-control"
+                                    id="latitude"
+                                    required="true"
+                                    value="#{lieuBean.latitude}"
+                                    />
+                            </div>
+                            <div class="col-12">
+                                <label for="longitude" class="form-label">Longitude</label>
+                                <h:inputText
+                                    type="text"
+                                    class="form-control"
+                                    id="longitude"
+                                    required="true"
+                                    value="#{lieuBean.longitude}"
+                                    />
+                            </div>
+                        </div>
+                        <hr class="my-4" />
+                        <h:commandButton 
+                            action="#{lieuBean.ajouterLieu()}" 
+                            class="btn btn-primary " 
+                            type="submit" 
+                            value="Done!"
+                            />
+                    </h:form>
+                </div>
+            </div>
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+        <script src="checkout.js" class="astro-vvvwv3sm"></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"
+        ></script>            
+    </h:body>
+</html>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="jakarta.faces.core"
+      class="h-full bg-gray-900">
+    <head>
+        <title>Ajouter un Utilisateur</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    </head>
+    <h:body class="h-full">
+        <!--
+  This example requires updating your template:
+
+  ```
+  <html class="h-full bg-gray-900">
+  <body class="h-full">
+  ```
+        -->
+        <div class="flex min-h-full flex-col justify-center px-6 py-12 lg:px-8">
+            <div class="sm:mx-auto sm:w-full sm:max-w-sm">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Flag_of_Indonesia.svg" alt="Indonesia flag" class="mx-auto h-10 w-auto" />
+                <h2 class="mt-10 text-center text-2xl/9 font-bold tracking-tight text-white">Sign in to your account</h2>
+            </div>
+            <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-sm">
+                <h:form class="space-y-6">
+                    <h:messages globalOnly="true" layout="list"
+                                infoClass="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded mb-4"
+                                errorClass="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded mb-4"/>
+                    <div>
+                        <h:outputLabel 
+                            value="Nom d'utilisateur :"
+                            for="username" 
+                            class="block text-sm/6 font-medium text-gray-100"/>
+                        <div class="mt-2">
+                            <h:inputText 
+                                id="username"
+                                value="#{utilisateurBean.username}"
+                                required="true"
+                                class="block w-full rounded-md bg-white/5 px-3 py-1.5 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6" 
+                                >
+                                <f:validateLength minimum="3" maximum="50"/>
+                            </h:inputText>
+                        </div>
+                    </div>
+                    <div>
+                        <h:outputLabel 
+                            for="email" 
+                            value="Email :"
+                            class="block text-sm/6 font-medium text-gray-100"/>
+                        <div class="mt-2">
+                            <h:inputText 
+                                value="#{utilisateurBean.email}"
+                                id="email"
+                                class="block w-full rounded-md bg-white/5 px-3 py-1.5 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6" 
+                                >
+                                <h:message for="email" styleClass="text-red-400 text-sm mt-1" />
+                            </h:inputText>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <h:outputLabel 
+                                for="password"
+                                value="Mot de passe :"
+                                class="block text-sm/6 font-medium text-gray-100"/>
+                            <div class="text-sm">
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <h:inputSecret 
+                                id="password"
+                                value="#{utilisateurBean.password}" 
+                                required="true"
+                                class="block w-full rounded-md bg-white/5 px-3 py-1.5 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6" 
+                                >
+                                <f:validateLength minimum="8"/>
+                            </h:inputSecret>
+
+                            <h:message for="password" styleClass="text-red-400 text-sm mt-1" />
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <h:outputLabel 
+                                for="confirmPassword"
+                                value="Confirmer le mot de passe :"
+                                class="block text-sm/6 font-medium text-gray-100"/>
+
+                            <div class="text-sm">
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <h:inputSecret 
+                                id="confirmPassword"
+                                value="#{utilisateurBean.confirmPassword}" 
+                                required="true"
+                                class="block w-full rounded-md bg-white/5 px-3 py-1.5 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6" 
+                                />
+                            <h:message for="confirmPassword" styleClass="text-red-400 text-sm mt-1" />
+
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <h:outputLabel 
+                                for="description" 
+                                value="Description :"
+                                class="block text-sm/6 font-medium text-gray-100"/>
+                            <div class="text-sm">
+                            </div>
+                        </div>
+                        <div class="mt-2">
+                            <h:inputTextarea 
+                                id="description"
+                                value="#{utilisateurBean.description}" 
+                                required="true"
+                                class="block w-full rounded-md bg-white/5 px-3 py-1.5 text-base text-white outline-1 -outline-offset-1 outline-white/10 placeholder:text-gray-500 focus:outline-2 focus:-outline-offset-2 focus:outline-indigo-500 sm:text-sm/6" 
+                                />
+                            <h:message for="description" styleClass="text-red-400 text-sm mt-1" />
+                        </div>
+                    </div>
+                    <div>
+                        <h:commandButton 
+                            value="Ajouter" 
+                            action="#{utilisateurBean.ajouterUtilisateur}" 
+                            class="flex w-full justify-center rounded-md bg-indigo-500 px-3 py-1.5 text-sm/6 font-semibold text-white hover:bg-indigo-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                            />
+                    </div>
+                </h:form>
+            </div>
+        </div>
+    </h:body>
+</html>

@@ -1,81 +1,215 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="jakarta.faces.html">
-    <h:head>
-        <title>Selamat datang</title>
-        <link
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-            rel="stylesheet"
-            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-            crossorigin="anonymous"
-            />
-    </h:head>
-    <h:body class="bg-body-tertiary">
-        <div class="container">
-            <div class="py-5 text-center">
-            </div>
-            <div class="row g-5">
-                <div class="col-md-7 col-lg-8">
-                    <h4 class="mb-3">Lieu</h4>
-                    <form class="needs-validation" novalidate="">
-                        <div class="row g-3">
-                            <div class="col-sm-6">
-                                <label for="firstName" class="form-label">Nom du lieu</label>
-                                <input
-                                    type="text"
-                                    class="form-control"
-                                    id="firstName"
-                                    placeholder=""
-                                    value=""
-                                    required=""
-                                    />
-                            </div>
-                            <div class="col-12">
-                                <label for="" class="form-label">Description</label>
-                                <textarea
-                                    class="form-control"
-                                    placeholder="Entrez votre description ici"
-                                    id="floatingTextarea"
-                                    ></textarea>
-                            </div>
-                            <div class="col-12">
-                                <label for="" class="form-label">Lattitude</label>
-                                <input
-                                    type="text"
-                                    class="form-control"
-                                    id=""
-                                    required=""
-                                    />
-                            </div>
-                            <div class="col-12">
-                                <label for="" class="form-label">Longitude</label>
-                                <input
-                                    type="text"
-                                    class="form-control"
-                                    id=""
-                                    required=""
-                                    />
-                            </div>
-                        </div>
-                        <hr class="my-4" />
-                        <button class="btn btn-primary " type="submit">
-                            Done!
-                        </button>
-                    </form>
-                </div>
-            </div>
+
+<h:head>
+    <title>Ajouter un Lieu</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</h:head>
+
+<h:body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+    <div class="w-full max-w-3xl bg-white  p-8">
+
+        <!-- TITRE -->
+        <div class="mb-8 text-center">
+            <h1 class="text-3xl font-bold text-gray-800">
+                Ajouter un Lieu
+            </h1>
+            <p class="text-gray-500 mt-2">
+                Remplissez les informations ci-dessous
+            </p>
         </div>
-        <script
-            src="/docs/5.3/dist/js/bootstrap.bundle.min.js"
-            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-            class="astro-vvvwv3sm"
-        ></script>
-        <script src="checkout.js" class="astro-vvvwv3sm"></script>
-        <script
-            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-            crossorigin="anonymous"
-        ></script>            
-    </h:body>
+
+        <!-- FORMULAIRE -->
+        <h:form class="space-y-6">
+
+            <!-- NOM -->
+            <div>
+                <h:outputLabel for="nom" value="Nom du lieu"
+                               class="block text-sm font-medium text-gray-700 mb-1"/>
+                <h:inputText
+                    id="nom"
+                    value="#{lieuBean.nom}"
+                    required="true"
+                    class="w-full rounded-lg border border-gray-300 px-4 py-2
+                           focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div>
+                <h:outputLabel for="description" value="Description"
+                               class="block text-sm font-medium text-gray-700 mb-1"/>
+                <h:inputTextarea
+                    id="description"
+                    value="#{lieuBean.description}"
+                    required="true"
+                    rows="4"
+                    class="w-full rounded-lg border border-gray-300 px-4 py-2
+                           focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+            </div>
+
+            <!-- LATITUDE -->
+            <div>
+                <h:outputLabel for="latitude" value="Latitude"
+                               class="block text-sm font-medium text-gray-700 mb-1"/>
+                <h:inputText
+                    id="latitude"
+                    value="#{lieuBean.latitude}"
+                    required="true"
+                    class="w-full rounded-lg border border-gray-300 px-4 py-2
+                           focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+            </div>
+
+            <!-- LONGITUDE -->
+            <div>
+                <h:outputLabel for="longitude" value="Longitude"
+                               class="block text-sm font-medium text-gray-700 mb-1"/>
+                <h:inputText
+                    id="longitude"
+                    value="#{lieuBean.longitude}"
+                    required="true"
+                    class="w-full rounded-lg border border-gray-300 px-4 py-2
+                           focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+            </div>
+
+            <!-- BOUTON -->
+            <div class="pt-4 text-center">
+                <h:commandButton
+                    action="#{lieuBean.ajouterLieu}"
+                    value="Ajouter le lieu"
+                    class="inline-flex items-center justify-center
+                           bg-blue-600 text-white font-semibold
+                           px-6 py-3 rounded-lg
+                           hover:bg-blue-700 transition
+                           focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+            </div>
+
+        </h:form>
+        
+        
+        <!-- PLACE POUR LE TABLEAU -->
+        <!-- Tu pourras ajouter ici un h:dataTable stylé Tailwind -->
+       
+
+<div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
+    <table class="w-full text-sm text-left rtl:text-right text-body">
+        <thead class="bg-neutral-secondary-soft border-b border-default">
+            <tr>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    Product name
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    Color
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    Category
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    Price
+                </th>
+                <th scope="col" class="px-6 py-3 font-medium">
+                    Action
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="odd:bg-neutral-primary even:bg-neutral-secondary-soft border-b border-default">
+                <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
+                    Apple MacBook Pro 17"
+                </th>
+                <td class="px-6 py-4">
+                    Silver
+                </td>
+                <td class="px-6 py-4">
+                    Laptop
+                </td>
+                <td class="px-6 py-4">
+                    $2999
+                </td>
+                <td class="px-6 py-4">
+                    <a href="#" class="font-medium text-fg-brand hover:underline">Edit</a>
+                </td>
+            </tr>
+            <tr class="odd:bg-neutral-primary even:bg-neutral-secondary-soft border-b border-default">
+                <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
+                    Microsoft Surface Pro
+                </th>
+                <td class="px-6 py-4">
+                    White
+                </td>
+                <td class="px-6 py-4">
+                    Laptop PC
+                </td>
+                <td class="px-6 py-4">
+                    $1999
+                </td>
+                <td class="px-6 py-4">
+                    <a href="#" class="font-medium text-fg-brand hover:underline">Edit</a>
+                </td>
+            </tr>
+            <tr class="odd:bg-neutral-primary even:bg-neutral-secondary-soft border-b border-default">
+                <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
+                    Magic Mouse 2
+                </th>
+                <td class="px-6 py-4">
+                    Black
+                </td>
+                <td class="px-6 py-4">
+                    Accessories
+                </td>
+                <td class="px-6 py-4">
+                    $99
+                </td>
+                <td class="px-6 py-4">
+                    <a href="#" class="font-medium text-fg-brand hover:underline">Edit</a>
+                </td>
+            </tr>
+            <tr class="odd:bg-neutral-primary even:bg-neutral-secondary-soft border-b border-default">
+                <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
+                    Google Pixel Phone
+                </th>
+                <td class="px-6 py-4">
+                    Gray
+                </td>
+                <td class="px-6 py-4">
+                    Phone
+                </td>
+                <td class="px-6 py-4">
+                    $799
+                </td>
+                <td class="px-6 py-4">
+                    <a href="#" class="font-medium text-fg-brand hover:underline">Edit</a>
+                </td>
+            </tr>
+            <tr class="odd:bg-neutral-primary even:bg-neutral-secondary-soft">
+                <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
+                    Apple Watch 5
+                </th>
+                <td class="px-6 py-4">
+                    Red
+                </td>
+                <td class="px-6 py-4">
+                    Wearables
+                </td>
+                <td class="px-6 py-4">
+                    $999
+                </td>
+                <td class="px-6 py-4">
+                    <a href="#" class="font-medium text-fg-brand hover:underline">Edit</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+ 
+    </div>
+    
+    
+
+</h:body>
 </html>
