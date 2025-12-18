@@ -1,215 +1,129 @@
 <?xml version='1.0' encoding='UTF-8' ?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
 
-<h:head>
-    <title>Ajouter un Lieu</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <h:head>
+        <title>Gestion des Lieux</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </h:head>
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-</h:head>
+    <h:body class="bg-gray-100 min-h-screen p-4 md:p-8">
 
-<h:body class="bg-gray-100 min-h-screen flex items-center justify-center">
+        <div class="max-w-6xl mx-auto space-y-8">
+            
+            <div class="bg-white p-8 rounded-xl shadow-md border border-gray-200">
+                <div class="mb-8 text-center">
+                    <h1 class="text-3xl font-bold text-gray-800">Ajouter un Lieu</h1>
+                    <p class="text-gray-500 mt-2">Remplissez les informations géographiques ci-dessous</p>
+                </div>
 
-    <div class="w-full max-w-3xl bg-white  p-8">
+                <h:form id="lieuForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <h:inputHidden value="#{lieuBean.id}" />
+                    <div class="md:col-span-2">
+                        <h:outputLabel for="nom" value="Nom du lieu" class="block text-sm font-medium text-gray-700 mb-1"/>
+                        <h:inputText id="nom" value="#{lieuBean.nom}" required="true"
+                                     class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none transition"/>
+                    </div>
 
-        <!-- TITRE -->
-        <div class="mb-8 text-center">
-            <h1 class="text-3xl font-bold text-gray-800">
-                Ajouter un Lieu
-            </h1>
-            <p class="text-gray-500 mt-2">
-                Remplissez les informations ci-dessous
-            </p>
+                    <div class="md:col-span-2">
+                        <h:outputLabel for="description" value="Description" class="block text-sm font-medium text-gray-700 mb-1"/>
+                        <h:inputTextarea id="description" value="#{lieuBean.description}" required="true" rows="3"
+                                         class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none transition"/>
+                    </div>
+
+                    <div>
+                        <h:outputLabel for="latitude" value="Latitude" class="block text-sm font-medium text-gray-700 mb-1"/>
+                        <h:inputText id="latitude" value="#{lieuBean.latitude}" required="true"
+                                     class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none transition"/>
+                    </div>
+
+                    <div>
+                        <h:outputLabel for="longitude" value="Longitude" class="block text-sm font-medium text-gray-700 mb-1"/>
+                        <h:inputText id="longitude" value="#{lieuBean.longitude}" required="true"
+                                     class="w-full rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:ring-blue-500 outline-none transition"/>
+                    </div>
+
+                    <div class="md:col-span-2 pt-4 flex justify-center">
+                        <h:commandButton action="#{lieuBean.ajouterLieu}" value="Enregistrer le lieu"
+                                         class="bg-blue-600 text-white font-semibold px-8 py-3 rounded-lg hover:bg-blue-700 transition shadow-lg cursor-pointer"/>
+                    </div>
+                </h:form>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+                <h:form id="tableForm">
+                    <h:dataTable value="#{lieuBean.lieux}" var="l"
+                                 styleClass="w-full text-sm text-left text-gray-500">
+                        
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="ID" class="px-6 py-4 block bg-gray-50 text-gray-700 font-bold border-b"/>
+                            </f:facet>
+                            <div class="px-6 py-4">#{l.id}</div>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="Nom" class="px-6 py-4 block bg-gray-50 text-gray-700 font-bold border-b"/>
+                            </f:facet>
+                            <div class="px-6 py-4 font-semibold text-gray-800">#{l.nom}</div>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="Description" class="px-6 py-4 block bg-gray-50 text-gray-700 font-bold border-b"/>
+                            </f:facet>
+                            <div class="px-6 py-4 max-w-xs truncate text-gray-600">#{l.description}</div>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="Latitude" class="px-6 py-4 block bg-gray-50 text-gray-700 font-bold border-b"/>
+                            </f:facet>
+                            <div class="px-6 py-4 font-mono text-blue-600">#{l.latitude}</div>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="Longitude" class="px-6 py-4 block bg-gray-50 text-gray-700 font-bold border-b"/>
+                            </f:facet>
+                            <div class="px-6 py-4 font-mono text-green-600">#{l.longitude}</div>
+                        </h:column>
+
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="Actions" class="px-6 py-4 block bg-gray-50 text-gray-700 font-bold border-b"/>
+                            </f:facet>
+                            <div class="px-6 py-4 flex items-center space-x-3">
+                                
+                                <h:commandLink action="#{lieuBean.chargerLieu(l)}"
+                                               styleClass="inline-flex items-center px-3 py-2 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                    </svg>
+                                    Update
+                                </h:commandLink>
+
+                                <h:commandLink action="#{lieuBean.supprimerLieu(l.id)}"
+                                               onclick="return confirm('Supprimer ce lieu ?')"
+                                               styleClass="inline-flex items-center px-3 py-2 text-xs font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 transition">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                    Delete
+                                </h:commandLink>
+
+                            </div>
+                        </h:column>
+                    </h:dataTable>
+                </h:form>
+            </div>
+
         </div>
 
-        <!-- FORMULAIRE -->
-        <h:form class="space-y-6">
-
-            <!-- NOM -->
-            <div>
-                <h:outputLabel for="nom" value="Nom du lieu"
-                               class="block text-sm font-medium text-gray-700 mb-1"/>
-                <h:inputText
-                    id="nom"
-                    value="#{lieuBean.nom}"
-                    required="true"
-                    class="w-full rounded-lg border border-gray-300 px-4 py-2
-                           focus:outline-none focus:ring-2 focus:ring-blue-500"/>
-            </div>
-
-            <!-- DESCRIPTION -->
-            <div>
-                <h:outputLabel for="description" value="Description"
-                               class="block text-sm font-medium text-gray-700 mb-1"/>
-                <h:inputTextarea
-                    id="description"
-                    value="#{lieuBean.description}"
-                    required="true"
-                    rows="4"
-                    class="w-full rounded-lg border border-gray-300 px-4 py-2
-                           focus:outline-none focus:ring-2 focus:ring-blue-500"/>
-            </div>
-
-            <!-- LATITUDE -->
-            <div>
-                <h:outputLabel for="latitude" value="Latitude"
-                               class="block text-sm font-medium text-gray-700 mb-1"/>
-                <h:inputText
-                    id="latitude"
-                    value="#{lieuBean.latitude}"
-                    required="true"
-                    class="w-full rounded-lg border border-gray-300 px-4 py-2
-                           focus:outline-none focus:ring-2 focus:ring-blue-500"/>
-            </div>
-
-            <!-- LONGITUDE -->
-            <div>
-                <h:outputLabel for="longitude" value="Longitude"
-                               class="block text-sm font-medium text-gray-700 mb-1"/>
-                <h:inputText
-                    id="longitude"
-                    value="#{lieuBean.longitude}"
-                    required="true"
-                    class="w-full rounded-lg border border-gray-300 px-4 py-2
-                           focus:outline-none focus:ring-2 focus:ring-blue-500"/>
-            </div>
-
-            <!-- BOUTON -->
-            <div class="pt-4 text-center">
-                <h:commandButton
-                    action="#{lieuBean.ajouterLieu}"
-                    value="Ajouter le lieu"
-                    class="inline-flex items-center justify-center
-                           bg-blue-600 text-white font-semibold
-                           px-6 py-3 rounded-lg
-                           hover:bg-blue-700 transition
-                           focus:outline-none focus:ring-2 focus:ring-blue-500"/>
-            </div>
-
-        </h:form>
-        
-        
-        <!-- PLACE POUR LE TABLEAU -->
-        <!-- Tu pourras ajouter ici un h:dataTable stylé Tailwind -->
-       
-
-<div class="relative overflow-x-auto bg-neutral-primary-soft shadow-xs rounded-base border border-default">
-    <table class="w-full text-sm text-left rtl:text-right text-body">
-        <thead class="bg-neutral-secondary-soft border-b border-default">
-            <tr>
-                <th scope="col" class="px-6 py-3 font-medium">
-                    Product name
-                </th>
-                <th scope="col" class="px-6 py-3 font-medium">
-                    Color
-                </th>
-                <th scope="col" class="px-6 py-3 font-medium">
-                    Category
-                </th>
-                <th scope="col" class="px-6 py-3 font-medium">
-                    Price
-                </th>
-                <th scope="col" class="px-6 py-3 font-medium">
-                    Action
-                </th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr class="odd:bg-neutral-primary even:bg-neutral-secondary-soft border-b border-default">
-                <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
-                    Apple MacBook Pro 17"
-                </th>
-                <td class="px-6 py-4">
-                    Silver
-                </td>
-                <td class="px-6 py-4">
-                    Laptop
-                </td>
-                <td class="px-6 py-4">
-                    $2999
-                </td>
-                <td class="px-6 py-4">
-                    <a href="#" class="font-medium text-fg-brand hover:underline">Edit</a>
-                </td>
-            </tr>
-            <tr class="odd:bg-neutral-primary even:bg-neutral-secondary-soft border-b border-default">
-                <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
-                    Microsoft Surface Pro
-                </th>
-                <td class="px-6 py-4">
-                    White
-                </td>
-                <td class="px-6 py-4">
-                    Laptop PC
-                </td>
-                <td class="px-6 py-4">
-                    $1999
-                </td>
-                <td class="px-6 py-4">
-                    <a href="#" class="font-medium text-fg-brand hover:underline">Edit</a>
-                </td>
-            </tr>
-            <tr class="odd:bg-neutral-primary even:bg-neutral-secondary-soft border-b border-default">
-                <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
-                    Magic Mouse 2
-                </th>
-                <td class="px-6 py-4">
-                    Black
-                </td>
-                <td class="px-6 py-4">
-                    Accessories
-                </td>
-                <td class="px-6 py-4">
-                    $99
-                </td>
-                <td class="px-6 py-4">
-                    <a href="#" class="font-medium text-fg-brand hover:underline">Edit</a>
-                </td>
-            </tr>
-            <tr class="odd:bg-neutral-primary even:bg-neutral-secondary-soft border-b border-default">
-                <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
-                    Google Pixel Phone
-                </th>
-                <td class="px-6 py-4">
-                    Gray
-                </td>
-                <td class="px-6 py-4">
-                    Phone
-                </td>
-                <td class="px-6 py-4">
-                    $799
-                </td>
-                <td class="px-6 py-4">
-                    <a href="#" class="font-medium text-fg-brand hover:underline">Edit</a>
-                </td>
-            </tr>
-            <tr class="odd:bg-neutral-primary even:bg-neutral-secondary-soft">
-                <th scope="row" class="px-6 py-4 font-medium text-heading whitespace-nowrap">
-                    Apple Watch 5
-                </th>
-                <td class="px-6 py-4">
-                    Red
-                </td>
-                <td class="px-6 py-4">
-                    Wearables
-                </td>
-                <td class="px-6 py-4">
-                    $999
-                </td>
-                <td class="px-6 py-4">
-                    <a href="#" class="font-medium text-fg-brand hover:underline">Edit</a>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-</div>
- 
-    </div>
-    
-    
-
-</h:body>
+        <script src="https://unpkg.com/flowbite@1.7.0/dist/flowbite.bundle.js"></script>
+    </h:body>
 </html>

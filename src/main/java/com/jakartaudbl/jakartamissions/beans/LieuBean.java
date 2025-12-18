@@ -21,6 +21,7 @@ import java.util.List;
 @RequestScoped
 public class LieuBean implements Serializable{
 
+    private int id;
     private String nom;
     private String description;
     private double longitude;
@@ -29,6 +30,9 @@ public class LieuBean implements Serializable{
 
     @Inject
     private LieuEntrepriseBean lieuEntrepriseBean;
+
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
 
     public String getNom() { return nom; }
     public void setNom(String nom) { this.nom = nom; }
@@ -46,9 +50,29 @@ public class LieuBean implements Serializable{
 
     public void ajouterLieu() {
         if (nom != null && !nom.isEmpty() && description != null && !description.isEmpty()) {
-            lieuEntrepriseBean.ajouterLieuEntreprise(nom, description, latitude, longitude);
+            if (id != 0) {
+                lieuEntrepriseBean.modifierLieu(id, nom, description, latitude, longitude);
+                id = 0;
+            } else {
+                lieuEntrepriseBean.ajouterLieuEntreprise(nom, description, latitude, longitude);
+            }
+            nom = "";
+            description = "";
+            latitude = 0;
+            longitude = 0;
         }
     }
-    
+
+    public void chargerLieu(Lieu l) {
+        this.id = l.getId();
+        this.nom = l.getNom();
+        this.description = l.getDescription();
+        this.latitude = l.getLatitude();
+        this.longitude = l.getLongitude();
+    }
+
+    public void supprimerLieu(int id) {
+        lieuEntrepriseBean.supprimerLieu(id);
+    }
     
 }
